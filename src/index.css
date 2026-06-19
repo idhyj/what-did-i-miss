@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-neutral-100 font-sans text-black antialiased;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .input-card-height {
+    min-height: 9.5rem;
+  }
+}
+
+@keyframes voice-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.04);
+  }
+}
+
+@keyframes voice-float-delayed {
+  0%,
+  100% {
+    transform: translate(4px, 0) scale(1);
+  }
+  50% {
+    transform: translate(-4px, -8px) scale(1.06);
+  }
+}
+
+@keyframes voice-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes voice-ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.voice-orb-float {
+  animation: voice-float 4s ease-in-out infinite;
+}
+
+.voice-orb-float-delayed {
+  animation: voice-float-delayed 5s ease-in-out infinite;
+}
+
+.voice-orb-recording {
+  animation: voice-pulse 1.2s ease-in-out infinite;
+}
+
+.voice-orb-recording-delayed {
+  animation: voice-pulse 1.2s ease-in-out infinite 0.3s;
+}
+
+.voice-ring {
+  animation: voice-ring-pulse 1.4s ease-out infinite;
+}
+
+.voice-ring-delay {
+  animation: voice-ring-pulse 1.4s ease-out infinite 0.5s;
+}
